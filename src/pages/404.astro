@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site.js';
+---
+
+<BaseLayout
+  title={`Page Not Found – ${SITE.name}`}
+  description="The page you requested could not be found on PDFora."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="mx-auto max-w-xl px-4 py-20 text-center sm:px-6">
+    <p class="text-xs font-semibold uppercase tracking-wider text-[#D94826]">404</p>
+    <h1 class="mt-2 text-2xl font-bold tracking-tight text-stone-950 dark:text-white">
+      Page not found
+    </h1>
+    <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
+      The link may be outdated or the tool URL may have moved.
+    </p>
+    <div class="mt-6">
+      <a
+        href="/"
+        class="inline-flex items-center rounded-lg bg-[#D94826] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#BE3B1C]"
+      >
+        Back to PDFora Home
+      </a>
+    </div>
+  </section>
+</BaseLayout>

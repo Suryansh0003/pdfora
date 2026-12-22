@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JpgToPdfTool from '../../components/tools/JpgToPdfTool.jsx';
+import { SITE, absoluteUrl } from '../../config/site.js';
+
+const canonicalPath = '/jpg-to-pdf/';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `JPG to PDF Converter – ${SITE.name}`,
+    url: absoluteUrl(canonicalPath),
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'INR',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: absoluteUrl('/'),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'JPG to PDF',
+        item: absoluteUrl(canonicalPath),
+      },
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'How can I make a JPG to PDF under 100 KB or 200 KB?',
+    a: 'Select your images, pick 100 KB or 200 KB (or a custom KB value) under Max PDF Size, and click Convert to PDF. PDFora automatically tunes image quality and resolution to fit your limit.',
+  },
+  {
+    q: 'How do local conversion and cloud imports handle my files?',
+    a: 'Images picked from your device stay inside your browser during conversion. When you use Google Drive or Dropbox, selected images are fetched directly from that cloud provider into your browser—PDFora does not store your files on a server.',
+  },
+  {
+    q: 'Can I crop, rotate, or reorder multiple images before converting?',
+    a: 'Yes. Add up to 60 JPG, JPEG, PNG, or WebP images (up to 25 MB each), reorder pages with the arrows, rotate sideways scans, or crop edges before generating your PDF.',
+  },
+  {
+    q: 'Why could the tool not reach my target KB for many pages?',
+    a: 'Each PDF page needs a minimum number of pixels to stay legible. If a strict limit like 50 KB is chosen for many high-resolution photos, PDFora outputs the smallest readable file possible and alerts you.',
+  },
+];
+---
+
+<BaseLayout
+  title={`JPG to PDF Converter – A4 & Exact KB Size | ${SITE.name}`}
+  description="Convert JPG, JPEG, PNG, and WebP images into a single PDF directly in your browser. Import from device, Google Drive, or Dropbox with A4 sizing and target-KB caps."
+  canonicalPath={canonicalPath}
+  jsonLd={structuredData}
+>
+  <!-- Focused Tool Workspace -->
+  <section class="bg-white dark:bg-[#111113]">
+    <div class="mx-auto max-w-5xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
+      <nav aria-label="Breadcrumb" class="mb-3 text-xs text-stone-500 dark:text-zinc-500">
+        <a href="/" class="transition hover:text-stone-900 dark:hover:text-zinc-200">Home</a>
+        <span class="mx-1.5">/</span>
+        <span class="text-stone-800 dark:text-zinc-300">JPG to PDF</span>
+      </nav>
+
+      <div class="mb-5">
+        <h1 class="text-2xl font-bold tracking-tight text-stone-950 sm:text-3xl dark:text-zinc-100">
+          JPG to PDF Converter
+        </h1>
+      </div>
+
+      <JpgToPdfTool client:load />
+    </div>
+  </section>
+
+  <!-- Compact Collapsible FAQ -->
+  <section id="faq" class="border-t border-stone-200 bg-[#FAF9F7] dark:border-zinc-800/80 dark:bg-[#141417]">
+    <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-zinc-400">
+          Frequently Asked Questions
+        </h2>
+        <div class="mt-3 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#18181B]">
+          {faqs.map((item) => (
+            <details class="group p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-stone-900 dark:text-zinc-100">
+                <span>{item.q}</span>
+                <svg
+                  class="h-4 w-4 shrink-0 text-stone-400 transition group-open:rotate-180 dark:text-zinc-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </summary>
+              <p class="mt-2 text-xs leading-relaxed text-stone-600 dark:text-zinc-400">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

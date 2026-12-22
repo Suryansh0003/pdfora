@@ -1,16 +1,276 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolIcon from '../components/ToolIcon.astro';
+import { SITE, absoluteUrl } from '../config/site.js';
+import { getToolsByCategory, getPopularTools } from '../config/tools.js';
+
+const categorizedTools = getToolsByCategory();
+const popularTools = getPopularTools();
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: absoluteUrl('/'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: absoluteUrl('/'),
+  },
+];
+
+const faqs = [
+  {
+    q: 'How can I convert JPG images into a PDF?',
+    a: 'Open the JPG to PDF tool, select one or more JPG or PNG files from your device, choose your page size (such as A4 or Fit to Image) and optional file size limit, then generate and download your PDF.',
+  },
+  {
+    q: 'Can I use PDFora on my mobile phone?',
+    a: 'Yes. PDFora is designed for modern mobile and desktop browsers. You can select photos or documents from your phone, adjust settings, and download or share the resulting file.',
+  },
+  {
+    q: 'Do I need to create an account to use the tools?',
+    a: 'No. All currently available tools on PDFora work directly without registration or sign-in.',
+  },
+  {
+    q: 'How are my files processed?',
+    a: 'Currently available tools process your files locally inside your web browser using JavaScript and Canvas/PDF libraries. Details about how each tool handles files are documented on the Privacy Policy page.',
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="PDFora – Free Online PDF Tools to Merge, Compress & Convert PDFs"
+  description="Merge, split, compress and convert PDF files online with PDFora. Simple PDF tools for documents, students and everyday work."
+  canonicalPath="/"
+  jsonLd={structuredData}
+>
+  <!-- Compact Practical Hero + Search -->
+  <section class="border-b border-stone-200 bg-[#FAF9F7] dark:border-stone-800 dark:bg-stone-900/40">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <div class="max-w-2xl">
+        <h1 class="text-2xl font-bold tracking-tight text-stone-950 sm:text-3xl dark:text-white">
+          Everything you need to work with PDFs.
+        </h1>
+        <p class="mt-2 text-sm text-stone-600 sm:text-base dark:text-stone-400">
+          Merge, split, compress and convert PDF files with simple online tools.
+        </p>
+
+        <!-- Tool Search Bar -->
+        <div class="mt-5">
+          <label for="tool-search" class="sr-only">Search PDF tools</label>
+          <div class="relative">
+            <svg
+              class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="tool-search"
+              type="search"
+              autocomplete="off"
+              placeholder="What do you want to do with your PDF?"
+              class="w-full rounded-lg border border-stone-300 bg-white py-2.5 pl-10 pr-4 text-sm text-stone-900 placeholder:text-stone-500 focus:border-[#D94826] focus:outline-none focus:ring-2 focus:ring-[#D94826]/15 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:placeholder:text-stone-400"
+            />
+          </div>
+        </div>
+
+        <!-- Quick links to currently available popular tools -->
+        {popularTools.length > 0 && (
+          <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-stone-600 dark:text-stone-400">
+            <span class="font-medium text-stone-500 dark:text-stone-500">Popular:</span>
+            {popularTools.map((tool) => (
+              <a
+                href={tool.slug}
+                class="font-medium text-stone-800 underline decoration-stone-300 underline-offset-4 transition hover:text-[#D94826] hover:decoration-[#D94826] dark:text-stone-200 dark:decoration-stone-700"
+              >
+                {tool.title}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Categorized Tools Grid (Only Implemented Tools) -->
+  <section id="all-tools" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div id="tools-container" class="space-y-8">
+      {categorizedTools.map((group) => (
+        <div class="tool-category-group">
+          <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            {group.label}
+          </h2>
+
+          <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {group.tools.map((tool) => (
+              <a
+                href={tool.slug}
+                data-tool-card
+                data-search={`${tool.title} ${tool.shortDesc} ${tool.keywords.join(' ')}`.toLowerCase()}
+                class="group flex items-start gap-3.5 rounded-xl border border-stone-200 bg-white p-4 transition hover:border-stone-300 hover:bg-[#FAF9F7] dark:border-stone-800 dark:bg-stone-950 dark:hover:border-stone-700 dark:hover:bg-stone-900/70"
+              >
+                <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-[#FAF9F7] text-[#D94826] transition group-hover:border-[#D94826]/30 dark:border-stone-800 dark:bg-stone-900">
+                  <ToolIcon name={tool.icon} class="h-4.5 w-4.5" />
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-semibold text-stone-950 group-hover:text-[#D94826] dark:text-stone-100">
+                    {tool.title}
+                  </h3>
+                  <p class="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                    {tool.shortDesc}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div
+      id="search-empty"
+      class="hidden rounded-xl border border-stone-200 bg-[#FAF9F7] p-6 text-center text-sm text-stone-600 dark:border-stone-800 dark:bg-stone-900/50 dark:text-stone-400"
+    >
+      No matching tool is available yet for that query. Try clearing your search to view available tools.
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="border-y border-stone-200 bg-[#FAF9F7] dark:border-stone-800 dark:bg-stone-900/30">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <h2 class="text-lg font-bold tracking-tight text-stone-950 dark:text-white">
+        How it works
+      </h2>
+      <ol class="mt-5 grid gap-5 sm:grid-cols-3">
+        <li class="rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-950">
+          <span class="text-xs font-semibold text-[#D94826]">Step 1</span>
+          <h3 class="mt-1 text-sm font-semibold text-stone-950 dark:text-stone-100">Select your files</h3>
+          <p class="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+            Drag and drop documents or images from your computer or mobile gallery.
+          </p>
+        </li>
+        <li class="rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-950">
+          <span class="text-xs font-semibold text-[#D94826]">Step 2</span>
+          <h3 class="mt-1 text-sm font-semibold text-stone-950 dark:text-stone-100">Choose your PDF settings</h3>
+          <p class="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+            Pick page size, orientation, or file size targets suited to your form or workflow.
+          </p>
+        </li>
+        <li class="rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-950">
+          <span class="text-xs font-semibold text-[#D94826]">Step 3</span>
+          <h3 class="mt-1 text-sm font-semibold text-stone-950 dark:text-stone-100">Process and download</h3>
+          <p class="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+            Run the task and save your ready-to-upload PDF directly to your device.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why use PDFora -->
+  <section id="why-pdfora" class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <h2 class="text-lg font-bold tracking-tight text-stone-950 dark:text-white">
+      Why use PDFora?
+    </h2>
+    <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h3 class="text-sm font-semibold text-stone-950 dark:text-stone-100">Simple interface</h3>
+        <p class="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+          Straightforward screens without cluttered menus, popups, or misleading buttons.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-stone-950 dark:text-stone-100">No account required</h3>
+        <p class="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+          Use available tools immediately as a guest without sign-up forms.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-stone-950 dark:text-stone-100">Practical output controls</h3>
+        <p class="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+          Built around real document needs like A4 formatting and portal KB limits.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-stone-950 dark:text-stone-100">Local browser processing</h3>
+        <p class="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+          Where supported by the tool implementation, files are processed directly in your modern browser.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mx-auto max-w-6xl px-4 pt-2 pb-6 sm:px-6">
+    <div class="max-w-3xl">
+      <h2 class="text-lg font-bold tracking-tight text-stone-950 dark:text-white">
+        Frequently Asked Questions
+      </h2>
+      <div class="mt-4 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-950">
+        {faqs.map((item) => (
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-stone-900 dark:text-stone-100">
+              <span>{item.q}</span>
+              <svg
+                class="h-4 w-4 shrink-0 text-stone-400 transition group-open:rotate-180"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p class="mt-2.5 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+              {item.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const input = document.getElementById('tool-search');
+      const groups = document.querySelectorAll('.tool-category-group');
+      const emptyState = document.getElementById('search-empty');
+      if (!input || !emptyState) return;
+
+      input.addEventListener('input', function () {
+        const q = input.value.trim().toLowerCase();
+        let totalVisible = 0;
+
+        groups.forEach(function (group) {
+          const cards = group.querySelectorAll('[data-tool-card]');
+          let groupVisible = 0;
+
+          cards.forEach(function (card) {
+            const hay = card.getAttribute('data-search') || '';
+            const match = !q || hay.includes(q);
+            card.classList.toggle('hidden', !match);
+            if (match) {
+              groupVisible++;
+              totalVisible++;
+            }
+          });
+
+          group.classList.toggle('hidden', groupVisible === 0);
+        });
+
+        emptyState.classList.toggle('hidden', totalVisible > 0);
+      });
+    })();
+  </script>
+</BaseLayout>

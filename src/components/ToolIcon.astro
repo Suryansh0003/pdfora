@@ -1,0 +1,64 @@
+---
+const { name = 'document', class: className = 'h-5 w-5' } = Astro.props;
+---
+
+{name === 'image-to-pdf' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+    <path d="m21 15-5-5L5 21"></path>
+  </svg>
+)}
+
+{name === 'merge' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M8 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"></path>
+    <rect x="8" y="3" width="13" height="13" rx="2"></rect>
+  </svg>
+)}
+
+{name === 'split' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M16 3h5v5"></path>
+    <path d="M8 3H3v5"></path>
+    <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path>
+    <path d="m15 9 6-6"></path>
+  </svg>
+)}
+
+{name === 'compress' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 14h6v6"></path>
+    <path d="M20 10h-6V4"></path>
+    <path d="m14 10 7-7"></path>
+    <path d="m3 21 7-7"></path>
+  </svg>
+)}
+
+{name === 'pdf-to-image' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+    <path d="M14 2v6h6"></path>
+    <path d="m8 17 2.5-2.5 2 2 3-3L18 16"></path>
+  </svg>
+)}
+
+{name === 'rotate' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+    <path d="M21 3v5h-5"></path>
+  </svg>
+)}
+
+{name === 'hash' && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"></path>
+  </svg>
+)}
+
+{!['image-to-pdf', 'merge', 'split', 'compress', 'pdf-to-image', 'rotate', 'hash'].includes(name) && (
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+    <path d="M14 2v6h6"></path>
+  </svg>
+)}
